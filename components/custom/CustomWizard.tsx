@@ -331,7 +331,7 @@ export function CustomWizard() {
             )}
           </div>
 
-          <aside className="self-start rounded-[6px] border border-line bg-white px-5 py-5 lg:sticky lg:top-24">
+          <aside className="self-start rounded-[6px] border border-line bg-white px-5 py-5 lg:sticky lg:top-32">
             <h2 className="text-[18px] font-semibold text-ink">{t("asideTitle")}</h2>
             <ul className="mt-3 space-y-2.5 text-[14px] leading-snug text-mute">
               <li>{t("aside1")}</li>
