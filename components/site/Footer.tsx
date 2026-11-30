@@ -66,7 +66,7 @@ export function Footer() {
               <li><Link href={routes.scheme()} className={linkCls}>{t("svcScheme")}</Link></li>
               <li><Link href={routes.custom()} className={linkCls}>{t("svcCustom")}</Link></li>
               <li><Link href={routes.sellGold()} className={linkCls}>{t("svcSell")}</Link></li>
-              <li><Link href={routes.sellGold()} className={linkCls}>{t("svcRelease")}</Link></li>
+              <li><Link href={routes.sellGold("release")} className={linkCls}>{t("svcRelease")}</Link></li>
               <li><Link href={routes.shop("coin")} className={linkCls}>{t("svcCoins")}</Link></li>
               <li><Link href={routes.account()} className={linkCls}>{t("account")}</Link></li>
             </ul>

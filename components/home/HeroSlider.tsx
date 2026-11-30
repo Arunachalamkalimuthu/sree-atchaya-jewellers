@@ -42,7 +42,7 @@ export function HeroSlider() {
       detail: t("slPrebookDetail", { rate: formatINR(RATES.g22), wastage: OFFER.wastagePct, gst: OFFER.gstPct }),
     },
     {
-      key: "release", src: BANNERS.bridal, focal: "78% 30%", href: routes.sellGold(), cta: t("slReleaseCta"),
+      key: "release", src: BANNERS.bridal, focal: "78% 30%", href: routes.sellGold("release"), cta: t("slReleaseCta"),
       headline: t("slReleaseTitle"), detail: t("slReleaseDetail"),
     },
     {

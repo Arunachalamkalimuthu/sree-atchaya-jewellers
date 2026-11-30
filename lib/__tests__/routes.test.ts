@@ -9,6 +9,9 @@ describe("routes", () => {
     expect(routes.product("gold-coin")).toBe("/product/gold-coin/");
     expect(routes.custom()).toBe("/custom-order/");
     expect(routes.order("a b")).toBe("/order/?id=a%20b");
+    expect(routes.sellGold()).toBe("/sell-gold/");
+    expect(routes.sellGold("sell")).toBe("/sell-gold/");
+    expect(routes.sellGold("release")).toBe("/sell-gold/?tab=release");
   });
   it("app paths", () => {
     expect(routes.app.shop("ring")).toBe("/app/shop/?c=ring");

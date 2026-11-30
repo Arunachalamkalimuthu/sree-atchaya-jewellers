@@ -8,7 +8,7 @@ export const routes = {
   shop: (cat?: CategoryId) => (cat ? `/shop/?c=${cat}` : "/shop/"),
   product: (slug: string) => `/product/${slug}/`,
   custom: () => "/custom-order/",
-  sellGold: () => "/sell-gold/",
+  sellGold: (tab?: "sell" | "release") => (tab === "release" ? "/sell-gold/?tab=release" : "/sell-gold/"),
   scheme: () => "/scheme/",
   schemeJoin: (plan: "monthly" | "digi") => `/scheme/join/?plan=${plan}`,
   cart: () => "/cart/",
