@@ -27,7 +27,7 @@ export function InstagramStrip() {
               type="button"
               onClick={() => setOpen(true)}
               aria-haspopup="dialog"
-              aria-label={t("igTile", { name: l(p.name) })}
+              aria-label={t("igTile", { name: l(p.name), handle: SITE.social.instagram })}
               className="group relative block w-full overflow-hidden rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               <ProductImage src={p.image} alt="" kind={p.category} zoom className="aspect-square w-full" />

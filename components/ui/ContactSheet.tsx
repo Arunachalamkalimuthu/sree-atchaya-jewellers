@@ -39,7 +39,7 @@ export function ContactSheet({ open, onClose, topic = "general" }: { open: boole
 
       <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 text-sm">
         <dt className="flex items-center gap-2 text-mute"><Icon name="clock" size={16} />{t("contactHoursLabel")}</dt>
-        <dd className="text-ink">{t("footerHours")}</dd>
+        <dd className="text-ink">{t("hoursTbc")}</dd>
         <dt className="flex items-center gap-2 text-mute"><Icon name="pin" size={16} />{t("contactMain")}</dt>
         <dd className="text-ink">{t("footerAddress", ADDRESS_VARS)}</dd>
         <dt className="flex items-center gap-2 text-mute"><Icon name="mail" size={16} />{t("footerEmail")}</dt>

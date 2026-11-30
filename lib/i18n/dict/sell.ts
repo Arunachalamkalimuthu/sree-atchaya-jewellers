@@ -21,7 +21,7 @@ export const sell = {
     sellMore: "We pay you more",
     sellMoreValue: "{amount} more",
     sellMoreNote: "{grams} g at our rate against the market rate on {date}.",
-    sellBring: "Bring your old jewellery, coins or broken pieces. We test and weigh them in front of you.",
+    sellBring: "Bring your old jewellery, coins or broken pieces to the showroom.",
 
     releaseTitle: "How much will I have left after the loan is cleared?",
     releaseIntro: "Pledged your gold at a bank or a pawn shop? Tell us the loan and the weight. We pay off the loan, you get your gold back, and we pay you the rest if you sell it to us.",
@@ -86,7 +86,7 @@ export const sell = {
     sellMore: "நாங்கள் அதிகம் தருகிறோம்",
     sellMoreValue: "{amount} அதிகம்",
     sellMoreNote: "{grams} கி எங்கள் விலையில், {date} அன்றைய சந்தை விலையுடன் ஒப்பிட்டால்.",
-    sellBring: "பழைய நகை, நாணயம், உடைந்த துண்டுகளைக் கொண்டு வாருங்கள். உங்கள் கண் முன்னே சோதித்து எடை போடுவோம்.",
+    sellBring: "பழைய நகை, நாணயம், உடைந்த துண்டுகளை ஷோரூமுக்குக் கொண்டு வாருங்கள்.",
 
     releaseTitle: "கடனைக் கட்டிய பிறகு எனக்கு எவ்வளவு மிஞ்சும்?",
     releaseIntro: "வங்கியிலோ அடகுக் கடையிலோ நகையை அடகு வைத்துள்ளீர்களா? கடன் தொகையையும் எடையையும் சொல்லுங்கள். கடனை நாங்கள் செலுத்தி நகையை மீட்டுத் தருகிறோம். எங்களுக்கே விற்றால் மீதித் தொகையைத் தருகிறோம்.",

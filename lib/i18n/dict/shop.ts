@@ -31,11 +31,11 @@ export const shop = {
     showPieces: "Show {n} pieces",
     clearFilters: "Clear filters",
     noMatch: "No pieces match these filters.",
-    noMatchHint: "Try another weight or purity, or ask us. We make most designs to order.",
+    noMatchHint: "Try another weight or purity, or ask us about a custom design.",
     tilePrebook: "Pre-book {amount}",
 
     sellTitle: "Old gold or a pledged loan?",
-    sellBody: "We buy 22K at {g22}/g and 18K at {g18}/g at the counter. We also pay off bank and pawn loans and release your gold the same day.",
+    sellBody: "We buy 22K at {g22}/g and 18K at {g18}/g at the counter. We also pay off bank and pawn loans and release your gold.",
     sellCta: "Sell or release gold",
     customCta: "Get a design made",
 
@@ -104,11 +104,11 @@ export const shop = {
     showPieces: "{n} நகைகளைக் காட்டு",
     clearFilters: "வடிகட்டியை நீக்கு",
     noMatch: "இந்தத் தேர்வுக்கு நகைகள் இல்லை.",
-    noMatchHint: "வேறு எடை அல்லது தரத்தைத் தேர்ந்தெடுங்கள், அல்லது எங்களிடம் கேளுங்கள். பெரும்பாலான டிசைன்களை ஆர்டரின் பேரில் செய்து தருவோம்.",
+    noMatchHint: "வேறு எடை அல்லது தரத்தைத் தேர்ந்தெடுங்கள், அல்லது கஸ்டம் டிசைன் பற்றி எங்களிடம் கேளுங்கள்.",
     tilePrebook: "முன்பதிவு {amount}",
 
     sellTitle: "பழைய தங்கமா, அடகு நகையா?",
-    sellBody: "22K கிராமுக்கு {g22}, 18K கிராமுக்கு {g18} கொடுத்து கடையிலேயே வாங்குகிறோம். வங்கி, அடகுக் கடன்களை அடைத்து அதே நாளில் உங்கள் நகையை மீட்டுத் தருகிறோம்.",
+    sellBody: "22K கிராமுக்கு {g22}, 18K கிராமுக்கு {g18} கொடுத்து கடையிலேயே வாங்குகிறோம். வங்கி, அடகுக் கடன்களை அடைத்து உங்கள் நகையை மீட்டுத் தருகிறோம்.",
     sellCta: "தங்கம் விற்க / மீட்க",
     customCta: "உங்கள் டிசைனில் செய்ய",
 

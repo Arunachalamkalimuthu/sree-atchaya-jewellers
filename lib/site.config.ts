@@ -8,8 +8,8 @@ export const SITE = {
   ratesTime: "10:00 AM",
   /** From the shop's own Facebook page. Rendered through common.footerAddress (EN/TA) with these values. */
   address: { line1: "No-456, First floor, Shop No: F2", line2: "Swarnalaya Complex", city: "Coimbatore", state: "Tamil Nadu", pin: "641001" },
-  /** Placeholder: the shop has not published its hours. */
-  hours: "10:00 AM – 9:00 PM, all days",
+  /** The shop has not published its hours; shown as "to be confirmed" (common.footerHours / hoursTbc). */
+  hours: "Hours to be confirmed",
   /**
    * Shown as text only (no phone-dialler or WhatsApp links). `enquiry` is the main enquiry number (also on the shop's
    * gold-rate posts) and is listed first; `main` is the showroom and gold-release line.

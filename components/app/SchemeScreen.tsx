@@ -113,7 +113,7 @@ function RedeemSheet({ open, onClose, digi, onTalk }: { open: boolean; onClose: 
         <dt className="flex items-center gap-2 text-[#6B5E57]"><Icon name="pin" size={16} />{tc("contactMain")}</dt>
         <dd>{tc("footerAddress", ADDRESS_VARS)}</dd>
         <dt className="flex items-center gap-2 text-[#6B5E57]"><Icon name="clock" size={16} />{tc("contactHoursLabel")}</dt>
-        <dd>{tc("footerHours")}</dd>
+        <dd>{tc("hoursTbc")}</dd>
       </dl>
       <p className="mt-4 text-[13px] text-[#8A7F78]">{t("redeemDemo")}</p>
     </Sheet>
