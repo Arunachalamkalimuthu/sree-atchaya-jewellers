@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { initialState, demoSeed, reduce, load, cartTotals, type DemoState, type Action } from "../demo-state";
+import { initialState, demoSeed, reduce, load, cartTotals, nextPlanId, type DemoState, type Action } from "../demo-state";
+import { priceBreakdown } from "../pricing";
 import { digiBalance, planSummary } from "../scheme";
 
 const catalogOrder = (): Extract<Action, { type: "placeOrder" }>["order"] => ({
@@ -32,7 +33,7 @@ describe("reduce", () => {
   it("signInDemo keeps cart/orders/nextId and never duplicates seed records", () => {
     let s = run(initialState, { type: "addToCart", line: { slug: "rope-chain", mode: "buy", qty: 1 } }, { type: "signInDemo" });
     expect(s.cart).toHaveLength(1);
-    expect(s.plans[0].id).toBe("PLN-1");
+    expect(s.plans[0].id).toBe("PLN-0001");
     expect(digiBalance(s.digi)).toBe(2.35);
     expect(s.orders.map((o) => o.id)).toEqual(["SAJ-09871"]);
     s = run(s, { type: "placeOrder", order: catalogOrder() }, { type: "signInDemo" });
@@ -117,6 +118,52 @@ describe("reduce", () => {
     const t = reduce(initialState, { type: "buyDigi", rupees: 1000 });
     expect(t.digi.txns).toHaveLength(1);
     expect(t.digi.txns[0]).toMatchObject({ rupees: 1000, grams: 0.0794 });
+  });
+  it("approveDesign moves a booked custom order to design_approved", () => {
+    const custom = { ...catalogOrder(), kind: "custom" as const, lines: [], custom: { type: "temple" as const, purity: "22K" as const, approxWeightG: 30 } };
+    const s = run(initialState, { type: "placeOrder", order: custom });
+    const t = reduce(s, { type: "approveDesign", id: "SAJ-10001" });
+    expect(t.orders[0].status).toBe("design_approved");
+    expect(reduce(t, { type: "approveDesign", id: "SAJ-10001" })).toBe(t);
+  });
+  it("approveDesign is a no-op for catalog orders, other statuses and unknown ids", () => {
+    const s = run(initialState, { type: "placeOrder", order: catalogOrder() });
+    expect(reduce(s, { type: "approveDesign", id: "SAJ-10001" })).toBe(s);
+    expect(reduce(s, { type: "approveDesign", id: "nope" })).toBe(s);
+    const seeded = run(initialState, { type: "signInDemo" });
+    expect(seeded.orders[0].status).toBe("making");
+    expect(reduce(seeded, { type: "approveDesign", id: "SAJ-09871" })).toBe(seeded);
+  });
+  it("reset clears an approved design", () => {
+    const custom = { ...catalogOrder(), kind: "custom" as const, lines: [], custom: { type: "ring" as const, purity: "18K" as const, approxWeightG: 5 } };
+    const s = run(initialState, { type: "placeOrder", order: custom }, { type: "approveDesign", id: "SAJ-10001" }, { type: "reset" });
+    expect(s).toEqual(initialState);
+  });
+  it("signIn and setNominee store the nominee on the user", () => {
+    const nominee = { name: "Ravi", relation: "Spouse" };
+    const s = reduce(initialState, { type: "signIn", name: "A", phone: "1", nominee });
+    expect(s.user?.nominee).toEqual(nominee);
+    expect(reduce(initialState, { type: "setNominee", nominee })).toBe(initialState);
+    const t = run(initialState, { type: "signInDemo" }, { type: "setNominee", nominee });
+    expect(t.user).toMatchObject({ name: "Priya Raman", nominee });
+    expect(load(JSON.stringify(t))).toEqual(t);
+  });
+  it("a guest's first plan never hides the seed plan", () => {
+    const s = run(initialState, { type: "joinPlan", monthly: 2000 }, { type: "signInDemo" });
+    expect(s.plans.map((p) => p.id)).toEqual(["PLN-1", "PLN-0001"]);
+    const t = reduce(s, { type: "joinPlan", monthly: 3000 });
+    expect(new Set(t.plans.map((p) => p.id)).size).toBe(3);
+    expect(t.plans.at(-1)!.id).toBe(nextPlanId(s));
+  });
+  it("placeOrder keeps a delivery address", () => {
+    const address = { line: "12 Main Road", city: "Erode", pin: "638001" };
+    const s = reduce(initialState, { type: "placeOrder", order: { ...catalogOrder(), fulfilment: "delivery", address } });
+    expect(s.orders[0].address).toEqual(address);
+    expect(load(JSON.stringify(s))).toEqual(s);
+  });
+  it("the seed custom order is priced as a pre-book", () => {
+    const b = priceBreakdown({ purity: "22K", weightG: 42, category: "temple" }, "prebook");
+    expect(demoSeed.orders[0]).toMatchObject({ total: b.total, advancePaid: b.advance });
   });
   it("book adds an appointment", () => {
     const s = reduce(initialState, { type: "book", appt: { kind: "sell", name: "A", phone: "1", date: "2026-12-01" } });

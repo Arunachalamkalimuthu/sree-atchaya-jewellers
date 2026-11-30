@@ -11,17 +11,23 @@ export interface CustomSpec {
   type: CategoryId; purity: Purity; approxWeightG: number; budget?: number; notes?: string;
   refImage?: string; // dataURL, preview only
 }
+export interface Address { line: string; city: string; pin: string }
 export interface Order {
   id: string; kind: "catalog" | "custom"; lines: CartLine[]; custom?: CustomSpec; fulfilment: "pickup" | "delivery";
+  /** Set when fulfilment is "delivery". */
+  address?: Address;
   total: number; advancePaid: number; payMethod: "upi" | "card" | "netbanking"; status: OrderStatus; createdAt: string;
 }
 export interface Appointment {
   id: string; kind: "sell" | "release"; name: string; phone: string; date: string;
   grams?: number; purity?: string; bank?: string; loanAmount?: number;
 }
+/** `relation` is a key such as "Spouse" (shown through the scheme dictionary's rel* labels). */
+export interface Nominee { name: string; relation: string }
+export interface User { name: string; phone: string; nominee?: Nominee }
 export interface DemoState {
   version: 1;
-  user: { name: string; phone: string } | null;
+  user: User | null;
   cart: CartLine[]; orders: Order[]; plans: MonthlyPlan[]; digi: DigiGold; appointments: Appointment[];
   nextId: number;
 }
@@ -29,13 +35,15 @@ export interface DemoState {
 /** `now` (YYYY-MM-DD) is injected by the caller; reduce itself never reads the clock. Defaults to SITE.ratesDate. */
 export type Action = (
   | { type: "signInDemo" }
-  | { type: "signIn"; name: string; phone: string }
+  | { type: "signIn"; name: string; phone: string; nominee?: Nominee }
+  | { type: "setNominee"; nominee: Nominee }
   | { type: "signOut" }
   | { type: "reset" }
   | { type: "addToCart"; line: Omit<CartLine, "id"> }
   | { type: "setQty"; id: string; qty: number }
   | { type: "removeLine"; id: string }
   | { type: "placeOrder"; order: Omit<Order, "id" | "status" | "createdAt"> }
+  | { type: "approveDesign"; id: string }
   | { type: "joinPlan"; monthly: number }
   | { type: "payInstalment"; planId: string }
   | { type: "buyDigi"; rupees: number }
@@ -46,13 +54,15 @@ export const initialState: DemoState = {
   version: 1, user: null, cart: [], orders: [], plans: [], digi: { txns: [] }, appointments: [], nextId: 10001,
 };
 
-const seedPrice = priceBreakdown({ purity: "22K", weightG: 42, category: "temple" }, "buy");
+// Priced as a pre-book, the same as the custom-order quote would give.
+const seedPrice = priceBreakdown({ purity: "22K", weightG: 42, category: "temple" }, "prebook");
 
 export const demoSeed: DemoState = {
   ...initialState,
   user: { name: "Priya Raman", phone: "+91 90000 00000" },
   plans: [{
-    id: "PLN-1", monthly: 5000, startedOn: "2026-05-05",
+    // Not of the PLN-<n> form joinPlan issues, so a guest's own plan never hides the seed plan.
+    id: "PLN-0001", monthly: 5000, startedOn: "2026-05-05",
     payments: ["2026-05-05", "2026-06-05", "2026-07-05", "2026-08-05", "2026-09-05", "2026-10-05", "2026-11-05"].map((date) => ({ date, amount: 5000 })),
   }],
   digi: {
@@ -65,10 +75,13 @@ export const demoSeed: DemoState = {
   orders: [{
     id: "SAJ-09871", kind: "custom", lines: [],
     custom: { type: "temple", purity: "22K", approxWeightG: 42, notes: "Temple necklace with Lakshmi pendant" },
-    fulfilment: "pickup", total: seedPrice.total, advancePaid: Math.round(seedPrice.total / 10), payMethod: "upi",
+    fulfilment: "pickup", total: seedPrice.total, advancePaid: seedPrice.advance, payMethod: "upi",
     status: "making", createdAt: "2026-11-12",
   }],
 };
+
+/** The id the next joinPlan will issue. */
+export const nextPlanId = (s: Pick<DemoState, "plans">): string => `PLN-${s.plans.length + 1}`;
 
 const validQty = (q: unknown): q is number => typeof q === "number" && Number.isInteger(q) && q >= 1;
 const lineId = (l: Omit<CartLine, "id">) => `${l.slug}:${l.mode}:${l.size ?? ""}`;
@@ -85,7 +98,8 @@ export function reduce(s: DemoState, a: Action): DemoState {
       const orders = [...demoSeed.orders.filter((o) => !s.orders.some((x) => x.id === o.id)), ...s.orders];
       return { ...s, user: demoSeed.user, plans, digi, orders };
     }
-    case "signIn": return { ...s, user: { name: a.name, phone: a.phone } };
+    case "signIn": return { ...s, user: { name: a.name, phone: a.phone, ...(a.nominee ? { nominee: a.nominee } : {}) } };
+    case "setNominee": return s.user ? { ...s, user: { ...s.user, nominee: a.nominee } } : s;
     case "signOut": return { ...s, user: null };
     case "reset": return initialState;
     case "addToCart": {
@@ -104,9 +118,14 @@ export function reduce(s: DemoState, a: Action): DemoState {
       const order: Order = { ...a.order, id: `SAJ-${s.nextId}`, status: "booked", createdAt: now };
       return { ...s, orders: [...s.orders, order], cart: a.order.kind === "catalog" ? [] : s.cart, nextId: s.nextId + 1 };
     }
+    case "approveDesign": {
+      const o = s.orders.find((x) => x.id === a.id);
+      if (!o || o.kind !== "custom" || o.status !== "booked") return s;
+      return { ...s, orders: s.orders.map((x) => (x === o ? { ...x, status: "design_approved" } : x)) };
+    }
     case "joinPlan":
       if (!isValidMonthly(a.monthly)) return s;
-      return { ...s, plans: [...s.plans, { id: `PLN-${s.plans.length + 1}`, monthly: a.monthly, startedOn: now, payments: [] }] };
+      return { ...s, plans: [...s.plans, { id: nextPlanId(s), monthly: a.monthly, startedOn: now, payments: [] }] };
     case "payInstalment": {
       const plan = s.plans.find((p) => p.id === a.planId);
       if (!plan || plan.payments.length >= SCHEME.months) return s;
@@ -131,9 +150,11 @@ export function load(raw: string | null): DemoState {
     const str = (x: unknown) => typeof x === "string";
     const obj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === "object";
     const ok = obj(v) && v.version === 1 && num(v.nextId)
-      && (v.user === null || (obj(v.user) && str(v.user.name) && str(v.user.phone)))
+      && (v.user === null || (obj(v.user) && str(v.user.name) && str(v.user.phone)
+        && (v.user.nominee === undefined || (obj(v.user.nominee) && str(v.user.nominee.name) && str(v.user.nominee.relation)))))
       && Array.isArray(v.cart) && v.cart.every((l) => obj(l) && str(l.id) && str(l.slug) && (l.mode === "buy" || l.mode === "prebook") && validQty(l.qty))
-      && Array.isArray(v.orders) && v.orders.every((o) => obj(o) && str(o.id) && str(o.status) && num(o.total) && Array.isArray(o.lines))
+      && Array.isArray(v.orders) && v.orders.every((o) => obj(o) && str(o.id) && str(o.status) && num(o.total) && Array.isArray(o.lines)
+        && (o.address === undefined || (obj(o.address) && str(o.address.line) && str(o.address.city) && str(o.address.pin))))
       && Array.isArray(v.plans) && v.plans.every((p) => obj(p) && str(p.id) && num(p.monthly) && str(p.startedOn)
         && Array.isArray(p.payments) && p.payments.every((x) => obj(x) && str(x.date) && num(x.amount)))
       && obj(v.digi) && Array.isArray(v.digi.txns) && v.digi.txns.every((t) => obj(t) && str(t.date) && num(t.rupees) && num(t.grams) && num(t.rate))
