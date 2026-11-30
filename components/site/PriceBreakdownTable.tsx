@@ -7,7 +7,7 @@ import { common } from "@/lib/i18n/dict/common";
 
 /**
  * `<PriceBreakdownTable breakdown mode purity?>`: weight × rate, wastage (சேதாரம்) 0%, making (செய்கூலி), stones, GST 3%
- * and the total; in pre-book mode also the ₹540/g offer, the 10% advance and the balance. Pass `purity` for silver
+ * and the total; in pre-book mode also the ₹540/g offer (gold only), the 10% advance and the balance. Pass `purity` for silver
  * wording. A plain bordered table on white: grey labels, ink values, the total in maroon, the advance on a warm
  * off-white row.
  */
@@ -15,6 +15,8 @@ export function PriceBreakdownTable({ breakdown: b, mode, purity, className = ""
   const t = useT(common);
   const silver = purity === "silver";
   const prebook = mode === "prebook";
+  // The pre-book offer (no making charge) is for gold only; silver pre-book keeps its making charge.
+  const waived = prebook && !silver;
 
   const rows: { label: string; value: string; note?: boolean }[] = [
     { label: silver ? t("bdRateSilver") : t("bdRate"), value: `${formatINR(b.ratePerGram + b.discountPerGram)}${t("perGram")}` },
@@ -22,7 +24,7 @@ export function PriceBreakdownTable({ breakdown: b, mode, purity, className = ""
     { label: t("bdWeight"), value: t("weightG", { g: b.weightG }) },
     { label: silver ? t("bdSilverValue") : t("bdGoldValue"), value: formatINR(b.metalValue) },
     { label: t("bdWastage"), value: formatINR(b.wastage) },
-    { label: t("bdMaking"), value: prebook ? t("bdMakingWaived") : formatINR(b.making), note: prebook },
+    { label: t("bdMaking"), value: waived ? t("bdMakingWaived") : formatINR(b.making), note: waived },
     ...(b.stone ? [{ label: t("bdStone"), value: formatINR(b.stone) }] : []),
     { label: t("bdSubtotal"), value: formatINR(b.subtotal) },
     { label: t("bdGst"), value: formatINR(b.gst) },

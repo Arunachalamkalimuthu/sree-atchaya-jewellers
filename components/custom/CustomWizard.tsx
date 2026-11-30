@@ -266,9 +266,11 @@ export function CustomWizard() {
               <section aria-labelledby="s3">
                 <h2 id="s3" tabIndex={-1} className="outline-none text-[22px] font-semibold text-ink sm:text-[28px]">{t("quoteTitle")}</h2>
                 <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-mute">{t("quoteBasis", { g: weight, purity: purityLabel })}</p>
-                <p className="mt-4 inline-block rounded-[3px] bg-emerald px-3 py-1.5 text-sm font-semibold text-white" data-testid="quote-off">
-                  {t("quoteOffApplied", { off: OFFER.prebookOffPerGram })}
-                </p>
+                {bd.discountPerGram > 0 && (
+                  <p className="mt-4 inline-block rounded-[3px] bg-emerald px-3 py-1.5 text-sm font-semibold text-white" data-testid="quote-off">
+                    {t("quoteOffApplied", { off: bd.discountPerGram })}
+                  </p>
+                )}
                 <div className="mt-6 grid gap-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-12">
                   <PriceBreakdownTable breakdown={bd} mode="prebook" purity={effPurity} />
                   <div className="self-start">

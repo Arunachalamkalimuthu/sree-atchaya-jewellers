@@ -16,6 +16,21 @@ describe("priceBreakdown", () => {
     expect(b.making).toBe(1200);
     expect(b.total).toBe(Math.round((37760 + 1200) * 1.03));
   });
+  it("silver pre-book gets no per-gram discount and stays positive", () => {
+    const b = priceBreakdown({ purity: "silver", weightG: 30, category: "silver" }, "prebook");
+    expect(b.discountPerGram).toBe(0);
+    expect(b.ratePerGram).toBe(190);
+    expect(b.metalValue).toBe(5700);
+    expect(b.making).toBe(450);
+    expect(b.total).toBe(Math.round((5700 + 450) * 1.03));
+    expect(b.total).toBeGreaterThan(0);
+    expect(b.advance).toBe(Math.round(b.total / 10));
+  });
+  it("never lets the rate go negative", () => {
+    const b = priceBreakdown({ purity: "22K", weightG: 10, category: "chain" }, "prebook", { g22: 100, g24: 100, g18: 100, silver: 100 });
+    expect(b.ratePerGram).toBe(0);
+    expect(b.total).toBeGreaterThanOrEqual(0);
+  });
   it("adds stone value before GST", () => {
     const b = priceBreakdown({ purity: "18K", weightG: 4, category: "diamond", stoneValue: 45000 }, "buy");
     expect(b.stone).toBe(45000);
