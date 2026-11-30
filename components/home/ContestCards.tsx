@@ -102,7 +102,7 @@ function LuckyDraw() {
           })}
         </p>
         <div className="mt-auto pt-6">
-          <Button href={routes.scheme()} variant="ghost">{t("ldCta")}</Button>
+          <Button href={routes.schemeJoin("digi", d.joinAmount)} variant="ghost">{t("ldCta")}</Button>
         </div>
       </div>
     </div>

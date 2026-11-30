@@ -74,7 +74,7 @@ export function PlanCalculator({ initial = 5000, onJoin, hideJoin, onChange, cla
               {onJoin ? (
                 <Button variant="maroon" size="lg" full onClick={() => onJoin(monthly)}>{t("calcJoin", { amount: formatINR(monthly) })}</Button>
               ) : (
-                <Button variant="maroon" size="lg" full href={`${routes.schemeJoin("monthly")}&amount=${monthly}`}>{t("calcJoin", { amount: formatINR(monthly) })}</Button>
+                <Button variant="maroon" size="lg" full href={routes.schemeJoin("monthly", monthly)}>{t("calcJoin", { amount: formatINR(monthly) })}</Button>
               )}
             </div>
           )}

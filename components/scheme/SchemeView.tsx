@@ -103,7 +103,7 @@ export function SchemeView() {
                 {t("luckyBody", { amount: formatINR(ld.joinAmount), from: formatDate(ld.from, lang), to: formatDate(ld.to, lang), winners: ld.winners })}
               </p>
             </div>
-            <Button variant="maroon" size="lg" href={`${routes.schemeJoin("monthly")}&amount=${ld.joinAmount}`}>
+            <Button variant="maroon" size="lg" href={routes.schemeJoin("digi", ld.joinAmount)}>
               {t("luckyCta", { amount: formatINR(ld.joinAmount) })}
             </Button>
           </div>

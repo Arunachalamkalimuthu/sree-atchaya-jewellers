@@ -26,8 +26,8 @@ export const scheme = {
     calcJoin: "Join with {amount} a month",
 
     luckyTitle: "Lucky draw: {winners} gold prizes",
-    luckyBody: "Join the monthly scheme with {amount} between {from} and {to}, and your name goes into the draw for {winners} gold prizes.",
-    luckyCta: "Join with {amount}",
+    luckyBody: "Join Digi Gold with {amount} between {from} and {to}, and your name goes into the draw for {winners} gold prizes.",
+    luckyCta: "Join Digi Gold with {amount}",
 
     mySchemes: "My schemes",
     myMonthly: "Monthly savings",
@@ -141,8 +141,8 @@ export const scheme = {
     calcJoin: "மாதம் {amount} செலுத்தி சேர",
 
     luckyTitle: "அதிர்ஷ்ட குலுக்கல்: {winners} தங்க பரிசுகள்",
-    luckyBody: "{from} முதல் {to} வரை {amount} செலுத்தி மாதாந்திர திட்டத்தில் சேர்ந்தால், {winners} தங்க பரிசுகளுக்கான குலுக்கலில் உங்கள் பெயர் இடம்பெறும்.",
-    luckyCta: "{amount} செலுத்தி சேர",
+    luckyBody: "{from} முதல் {to} வரை {amount} செலுத்தி டிஜி கோல்டில் சேர்ந்தால், {winners} தங்க பரிசுகளுக்கான குலுக்கலில் உங்கள் பெயர் இடம்பெறும்.",
+    luckyCta: "{amount} செலுத்தி டிஜி கோல்டில் சேர",
 
     mySchemes: "என் திட்டங்கள்",
     myMonthly: "மாதாந்திர சேமிப்பு",

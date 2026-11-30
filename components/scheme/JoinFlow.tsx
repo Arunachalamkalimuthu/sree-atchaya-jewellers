@@ -159,7 +159,7 @@ export function JoinFlow() {
             </>
           ) : (
             <>
-              <DigiBuy className="mt-4 rounded-[6px] border border-line" showHoldings={false} onDone={() => setStep("done")} />
+              <DigiBuy className="mt-4 rounded-[6px] border border-line" showHoldings={false} initialRupees={startAmount || undefined} onDone={() => setStep("done")} />
               <Button variant="ghost" className="mt-4" onClick={() => setStep("details")}>{t("jnBack")}</Button>
             </>
           )}

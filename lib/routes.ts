@@ -10,7 +10,7 @@ export const routes = {
   custom: () => "/custom-order/",
   sellGold: (tab?: "sell" | "release") => (tab === "release" ? "/sell-gold/?tab=release" : "/sell-gold/"),
   scheme: () => "/scheme/",
-  schemeJoin: (plan: "monthly" | "digi") => `/scheme/join/?plan=${plan}`,
+  schemeJoin: (plan: "monthly" | "digi", amount?: number) => `/scheme/join/?plan=${plan}${amount ? `&amount=${amount}` : ""}`,
   cart: () => "/cart/",
   checkout: () => "/checkout/",
   order: (id: string) => `/order/${q(id)}`,

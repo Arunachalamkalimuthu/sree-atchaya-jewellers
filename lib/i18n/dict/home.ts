@@ -68,9 +68,9 @@ export const home = {
     wgDone: "Guess noted: {g} g",
     wgDemo: "Guesses aren't sent anywhere in this demo.",
     ldTitle: "Mega gold prize draw",
-    ldBody: "Join the gold scheme with {amount} between {from} and {to}. {n} customers win gold.",
+    ldBody: "Join Digi Gold with {amount} between {from} and {to}. {n} customers win gold.",
     ldPrizes: "gold prizes",
-    ldCta: "Join the scheme",
+    ldCta: "Join Digi Gold",
 
     igTitle: "From our showroom",
     igBody: "New pieces and the day's offers go up on Instagram first. Find us at @{handle}.",
@@ -153,9 +153,9 @@ export const home = {
     wgDone: "உங்கள் கணிப்பு: {g} கி",
     wgDemo: "இந்த டெமோவில் கணிப்புகள் எங்கும் அனுப்பப்படாது.",
     ldTitle: "மெகா தங்கப் பரிசு குலுக்கல்",
-    ldBody: "{from} முதல் {to} வரை {amount} கட்டி தங்க சேமிப்பு திட்டத்தில் சேருங்கள். {n} பேருக்கு தங்கப் பரிசு.",
+    ldBody: "{from} முதல் {to} வரை {amount} செலுத்தி டிஜி கோல்டில் சேருங்கள். {n} பேருக்கு தங்கப் பரிசு.",
     ldPrizes: "தங்கப் பரிசுகள்",
-    ldCta: "திட்டத்தில் சேர",
+    ldCta: "டிஜி கோல்டில் சேர",
 
     igTitle: "எங்கள் ஷோரூமிலிருந்து",
     igBody: "புதிய நகைகளும் அன்றைய சலுகைகளும் முதலில் இன்ஸ்டாகிராமில். @{handle} பக்கத்தில் பாருங்கள்.",

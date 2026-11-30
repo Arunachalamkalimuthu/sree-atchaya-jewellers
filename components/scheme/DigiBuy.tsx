@@ -38,14 +38,14 @@ export function DigiHoldings({ className = "" }: { className?: string }) {
 /**
  * `<DigiBuy onDone? showHoldings? className?>`: buy Digi Gold by rupees or by grams with live conversion at RATES.g24,
  * then PaymentSheet, then buyDigi. `onDone` fires after the purchase is recorded. Self-contained (uses the demo store);
- * fits a 360 px phone frame. `showHoldings={false}` hides the "you hold" block.
+ * fits a 360 px phone frame. `showHoldings={false}` hides the "you hold" block. `initialRupees` prefills the amount.
  */
-export function DigiBuy({ onDone, showHoldings = true, className = "" }: { onDone?: () => void; showHoldings?: boolean; className?: string }) {
+export function DigiBuy({ onDone, showHoldings = true, initialRupees, className = "" }: { onDone?: () => void; showHoldings?: boolean; initialRupees?: number; className?: string }) {
   const t = useT(scheme);
   const id = useId();
   const { dispatch } = useDemo();
   const [mode, setMode] = useState<"rupees" | "grams">("rupees");
-  const [raw, setRaw] = useState("1000");
+  const [raw, setRaw] = useState(String(initialRupees && initialRupees >= SCHEME.digiMinRupees ? Math.round(initialRupees) : 1000));
   const [paying, setPaying] = useState(false);
   const [done, setDone] = useState<{ g: number; rupees: number } | null>(null);
 

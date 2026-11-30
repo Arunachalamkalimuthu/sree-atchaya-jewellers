@@ -12,6 +12,8 @@ describe("routes", () => {
     expect(routes.sellGold()).toBe("/sell-gold/");
     expect(routes.sellGold("sell")).toBe("/sell-gold/");
     expect(routes.sellGold("release")).toBe("/sell-gold/?tab=release");
+    expect(routes.schemeJoin("monthly")).toBe("/scheme/join/?plan=monthly");
+    expect(routes.schemeJoin("digi", 10000)).toBe("/scheme/join/?plan=digi&amount=10000");
   });
   it("app paths", () => {
     expect(routes.app.shop("ring")).toBe("/app/shop/?c=ring");
