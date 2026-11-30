@@ -47,7 +47,7 @@ export function Header() {
       </a>
       <div className="mx-auto flex h-[64px] max-w-7xl items-center gap-2 px-4 sm:h-[72px] sm:gap-4 sm:px-6 lg:h-[80px] lg:px-8">
         <Link href={routes.home()} aria-label={t("navHome")} className="min-w-0 shrink rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold">
-          <span className="sm:hidden"><Wordmark size="sm" /></span>
+          <span className="sm:hidden"><Wordmark size="sm" fitNarrow /></span>
           <span className="hidden sm:block"><Wordmark size="md" /></span>
         </Link>
 

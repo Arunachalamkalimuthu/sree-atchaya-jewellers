@@ -1,5 +1,5 @@
 "use client";
-import { useT } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n";
 import { common } from "@/lib/i18n/dict/common";
 import { asset } from "@/lib/asset";
 import { BRAND_IMAGES, hasImage } from "@/lib/images";
@@ -35,11 +35,14 @@ const sizes: Record<Size, { mark: number; logo: string; name: string; sub: strin
 /**
  * Logo lock-up: the shop's SA monogram (public/images/brand/mark.png, when present; else the drawn Mark) beside the
  * name in the display serif and "Jewellers, Coimbatore" in small type. `tone="ivory"` on maroon grounds (footer),
- * `"maroon"` on white (header).
+ * `"maroon"` on white (header). `fitNarrow` (the site header on phones): in Tamil, below 400 px the name is set smaller
+ * and the subtitle is hidden, so the lock-up never runs under the header controls on 360–399 px screens.
  */
-export function Wordmark({ tone = "maroon", size = "md", className = "" }: { tone?: "maroon" | "ivory"; size?: Size; className?: string }) {
+export function Wordmark({ tone = "maroon", size = "md", fitNarrow = false, className = "" }: { tone?: "maroon" | "ivory"; size?: Size; fitNarrow?: boolean; className?: string }) {
   const t = useT(common);
+  const [lang] = useLang();
   const s = sizes[size];
+  const narrowTa = fitNarrow && lang === "ta";
   const dark = tone === "ivory";
   const logo = hasImage(BRAND_IMAGES.mark);
   return (
@@ -51,8 +54,8 @@ export function Wordmark({ tone = "maroon", size = "md", className = "" }: { ton
         <Mark size={s.mark} className="shrink-0 text-gold" />
       )}
       <span className="flex flex-col leading-none">
-        <span className={`font-display font-semibold tracking-[0.01em] whitespace-nowrap ${s.name} ${dark ? "text-white" : "text-maroon"}`}>{t("brandName")}</span>
-        <span className={`mt-1 whitespace-nowrap ${s.sub} tracking-[0.02em] ${dark ? "text-white/70" : "text-mute"}`}>
+        <span className={`font-display font-semibold tracking-[0.01em] whitespace-nowrap ${s.name} ${narrowTa ? "max-[399px]:text-[1.1rem]" : ""} ${dark ? "text-white" : "text-maroon"}`}>{t("brandName")}</span>
+        <span className={`mt-1 whitespace-nowrap ${s.sub} tracking-[0.02em] ${narrowTa ? "max-[399px]:hidden" : ""} ${dark ? "text-white/70" : "text-mute"}`}>
           {t("brandSub")}, {t("brandPlace")}
         </span>
       </span>
