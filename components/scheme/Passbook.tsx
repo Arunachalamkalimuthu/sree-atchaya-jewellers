@@ -36,7 +36,7 @@ export function Passbook({ plan, className = "" }: { plan: MonthlyPlan; classNam
       <header className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
         <div>
           <h3 className="text-[18px] font-semibold text-ink">{t("pbTitle")}</h3>
-          <p className="mt-0.5 text-[13px] text-mute">{t("pbPlan", { id: plan.id })}</p>
+          <p className="mt-0.5 text-[13px] text-mute">{t("pbPlan", { amount: formatINR(plan.monthly) })}</p>
         </div>
         <div className="text-right">
           <p className="text-[13px] text-mute">{t("pbCount")}</p>
@@ -99,7 +99,7 @@ export function Passbook({ plan, className = "" }: { plan: MonthlyPlan; classNam
       <PaymentSheet
         open={paying}
         amount={plan.monthly}
-        note={t("pbNote", { n: s.paidCount + 1, months: SCHEME.months, id: plan.id })}
+        note={t("pbNote", { n: s.paidCount + 1, months: SCHEME.months, amount: formatINR(plan.monthly) })}
         onClose={() => setPaying(false)}
         onPaid={() => { dispatch({ type: "payInstalment", planId: plan.id }); setPaying(false); setDone(true); }}
       />

@@ -6,6 +6,7 @@ import { isValidMonthly } from "@/lib/scheme";
 import { formatINR } from "@/lib/pricing";
 import { routes } from "@/lib/routes";
 import { useDemo } from "@/lib/use-demo";
+import { nextPlanId } from "@/lib/demo-state";
 import { useT } from "@/lib/i18n";
 import { scheme } from "@/lib/i18n/dict/scheme";
 import { Button } from "@/components/ui/Button";
@@ -32,8 +33,8 @@ export function JoinFlow() {
   const [step, setStep] = useState<Step>("details");
   const [name, setName] = useState(state.user?.name ?? "");
   const [phone, setPhone] = useState((state.user?.phone ?? "").replace(/\D/g, "").slice(-10));
-  const [nominee, setNominee] = useState("");
-  const [relation, setRelation] = useState("");
+  const [nominee, setNominee] = useState(state.user?.nominee?.name ?? "");
+  const [relation, setRelation] = useState(state.user?.nominee?.relation ?? "");
   const [verified, setVerified] = useState(false);
   const [monthly, setMonthly] = useState(isValidMonthly(startAmount) ? startAmount : 5000);
   const [paying, setPaying] = useState(false);
@@ -44,7 +45,9 @@ export function JoinFlow() {
   const newPlan = state.plans.find((p) => p.id === newPlanId);
 
   const goAmount = () => {
-    if (!state.user) dispatch({ type: "signIn", name: name.trim(), phone: `+91 ${phone}` });
+    const n = { name: nominee.trim(), relation };
+    if (!state.user) dispatch({ type: "signIn", name: name.trim(), phone: `+91 ${phone}`, nominee: n });
+    else dispatch({ type: "setNominee", nominee: n });
     setStep("amount");
   };
 
@@ -142,10 +145,10 @@ export function JoinFlow() {
               <PaymentSheet
                 open={paying}
                 amount={monthly}
-                note={t("pbNote", { n: 1, months: SCHEME.months, id: `PLN-${state.plans.length + 1}` })}
+                note={t("pbNote", { n: 1, months: SCHEME.months, amount: formatINR(monthly) })}
                 onClose={() => setPaying(false)}
                 onPaid={() => {
-                  const id = `PLN-${state.plans.length + 1}`;
+                  const id = nextPlanId(state);
                   dispatch({ type: "joinPlan", monthly });
                   dispatch({ type: "payInstalment", planId: id });
                   setNewPlanId(id);

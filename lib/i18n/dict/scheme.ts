@@ -53,7 +53,7 @@ export const scheme = {
     terms: "Scheme terms to be confirmed with Sree Atchaya Jewellers",
 
     pbTitle: "Passbook",
-    pbPlan: "Plan {id}",
+    pbPlan: "Monthly plan, {amount} a month",
     pbCount: "Instalments paid",
     pbMonthly: "Monthly amount",
     pbPaid: "Paid so far",
@@ -65,7 +65,7 @@ export const scheme = {
     pbComplete: "All {months} instalments are paid. Visit the showroom to redeem.",
     pbHistory: "Instalments",
     pbRow: "Instalment {n}",
-    pbNote: "Instalment {n} of {months}, plan {id}",
+    pbNote: "Instalment {n} of {months}, monthly plan of {amount}",
     pbDone: "Instalment paid. Demo, no real payment was made.",
     pbTicks: "{n} of {total} instalments paid",
 
@@ -168,7 +168,7 @@ export const scheme = {
     terms: "திட்ட விதிமுறைகள் ஸ்ரீ அட்சயா ஜுவல்லர்ஸுடன் உறுதி செய்யப்பட வேண்டும்",
 
     pbTitle: "பாஸ்புக்",
-    pbPlan: "திட்டம் {id}",
+    pbPlan: "மாதாந்திர திட்டம், மாதம் {amount}",
     pbCount: "செலுத்திய தவணைகள்",
     pbMonthly: "மாதத் தொகை",
     pbPaid: "இதுவரை செலுத்தியது",
@@ -180,7 +180,7 @@ export const scheme = {
     pbComplete: "{months} தவணைகளும் செலுத்தப்பட்டன. நகை பெற கடைக்கு வாருங்கள்.",
     pbHistory: "தவணைகள்",
     pbRow: "தவணை {n}",
-    pbNote: "தவணை {n} / {months}, திட்டம் {id}",
+    pbNote: "தவணை {n} / {months}, மாதம் {amount} திட்டம்",
     pbDone: "தவணை செலுத்தப்பட்டது. டெமோ, உண்மையான பணம் செலுத்தப்படவில்லை.",
     pbTicks: "{total} தவணையில் {n} செலுத்தப்பட்டது",
 
