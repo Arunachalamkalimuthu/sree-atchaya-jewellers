@@ -14,7 +14,6 @@ import { useHydrated } from "@/components/orders/useHydrated";
 import { AppHeader } from "./AppHeader";
 import { AppPhoto } from "./AppPhoto";
 import { statusKey } from "./order-labels";
-import { useAppLocal } from "./app-store";
 
 /** The order's title, and the kind of piece and photo for its thumbnail (custom orders have no photo yet). */
 export function useOrderTitle() {
@@ -33,12 +32,6 @@ export function useOrderTitle() {
   };
 }
 
-/** Status shown for an order: a design approved in the app (locally) moves a booked order on one step. */
-export function useShownStatus() {
-  const [local] = useAppLocal();
-  return (o: Order) => (o.status === "booked" && local.approved.includes(o.id) ? "design_approved" : o.status);
-}
-
 export function OrdersScreen() {
   const t = useT(app);
   const k = useT(checkout);
@@ -46,7 +39,6 @@ export function OrdersScreen() {
   const hydrated = useHydrated();
   const { state, dispatch } = useDemo();
   const titleOf = useOrderTitle();
-  const statusOf = useShownStatus();
   const orders = [...state.orders].reverse();
 
   return (
@@ -68,7 +60,7 @@ export function OrdersScreen() {
           <ul className="space-y-2.5">
             {orders.map((o) => {
               const { title, kind, image } = titleOf(o);
-              const status = statusOf(o);
+              const status = o.status;
               return (
                 <li key={o.id}>
                   <Link href={routes.app.order(o.id)} className="flex items-center gap-3 rounded-[12px] border border-[#ECE6DF] bg-white p-2.5 pr-3 focus-visible:outline-2 focus-visible:outline-maroon" data-testid="order-row">

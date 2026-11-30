@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { CATEGORIES } from "@/lib/catalog";
 import type { Order } from "@/lib/demo-state";
+import { useDemo } from "@/lib/use-demo";
 import { useL10n, useT } from "@/lib/i18n";
 import { app } from "@/lib/i18n/dict/app";
 import { common } from "@/lib/i18n/dict/common";
@@ -9,23 +10,20 @@ import { Button } from "@/components/ui/Button";
 import { ContactSheet } from "@/components/ui/ContactSheet";
 import { Icon } from "@/components/ui/Icon";
 import { DesignSketch } from "./DesignSketch";
-import { useAppLocal } from "./app-store";
 
 /**
  * `<ApproveDesign order />`: the design-approval step of a custom order (status booked or design_approved).
- * Shows the designer's line sketch. "Approve design" has no action in the shared demo state, so the approval is
- * kept in the app's own store ("sa-app") and shown here as a confirmation; the tracker moves on one step locally.
- * "Ask for changes" opens ContactSheet.
+ * Shows the designer's line sketch. "Approve design" dispatches approveDesign on the shared demo state, so the order
+ * moves to design_approved here and on the website's order page. "Ask for changes" opens ContactSheet.
  */
 export function ApproveDesign({ order }: { order: Order }) {
   const t = useT(app);
   const tc = useT(common);
   const l = useL10n();
-  const [local, update] = useAppLocal();
+  const { dispatch } = useDemo();
   const [contact, setContact] = useState(false);
   const spec = order.custom!;
-  const localApproved = local.approved.includes(order.id);
-  const approved = order.status === "design_approved" || localApproved;
+  const approved = order.status === "design_approved";
   const type = l(CATEGORIES.find((c) => c.id === spec.type)!).toLowerCase();
   const purity = spec.purity === "22K" ? tc("purity916") : spec.purity === "silver" ? tc("rateSilver") : spec.purity;
 
@@ -46,13 +44,12 @@ export function ApproveDesign({ order }: { order: Order }) {
         {approved ? (
           <div role="status" className={spec.notes ? "mt-3" : ""}>
             <p className="text-[15px] leading-snug text-emerald">{t("apDone")}</p>
-            {localApproved && <p className="mt-1.5 text-[12.5px] text-[#6B5E57]">{t("apLocal")}</p>}
           </div>
         ) : (
           <>
             <p className={`text-[14.5px] leading-snug text-[#6B5E57] ${spec.notes ? "mt-2" : ""}`}>{t("apBody")}</p>
             <div className="mt-4 grid gap-2.5">
-              <Button variant="maroon" size="lg" full onClick={() => update({ approved: [...local.approved, order.id] })}>{t("apApprove")}</Button>
+              <Button variant="maroon" size="lg" full onClick={() => dispatch({ type: "approveDesign", id: order.id })}>{t("apApprove")}</Button>
               <Button variant="ghost" full onClick={() => setContact(true)} aria-haspopup="dialog">{t("apChanges")}</Button>
             </div>
           </>

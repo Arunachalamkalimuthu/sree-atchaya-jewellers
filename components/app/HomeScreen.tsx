@@ -20,7 +20,7 @@ import { AppProductTile } from "./AppProductTile";
 import { AppIcon, type AppIconName } from "./AppIcons";
 import { SiteButton, SiteLink } from "./frame";
 import { statusKey } from "./order-labels";
-import { useOrderTitle, useShownStatus } from "./OrdersScreen";
+import { useOrderTitle } from "./OrdersScreen";
 
 const card = "rounded-[12px] border border-[#ECE6DF] bg-white";
 const h2 = "text-[18px] font-semibold text-ink";
@@ -162,7 +162,6 @@ function LatestOrder() {
   const k = useT(checkout);
   const { state } = useDemo();
   const titleOf = useOrderTitle();
-  const statusOf = useShownStatus();
   const order = [...state.orders].reverse().find((o) => o.status !== ORDER_STEPS.at(-1));
   if (!order) return null;
   return (
@@ -173,7 +172,7 @@ function LatestOrder() {
           <span className="block text-[12.5px] text-[#6B5E57]">{t("latestOrder", { id: order.id })}</span>
           <span className="block truncate text-[15px] font-semibold text-ink">{titleOf(order).title}</span>
         </span>
-        <span className="shrink-0 text-[13px] font-medium text-maroon">{k(statusKey(statusOf(order)))}</span>
+        <span className="shrink-0 text-[13px] font-medium text-maroon">{k(statusKey(order.status))}</span>
         <Icon name="chevron-right" size={18} className="shrink-0 text-[#A39890]" />
       </Link>
     </section>

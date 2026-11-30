@@ -119,7 +119,6 @@ export const app = {
     apChanges: "Ask for changes",
     apApprovedTitle: "Design approved",
     apDone: "Thank you. We start making your piece next.",
-    apLocal: "Saved on this phone for the demo. The shop's side is not connected.",
 
     profileTitle: "Profile",
     profileSignedOut: "You're not signed in",
@@ -265,7 +264,6 @@ export const app = {
     apChanges: "மாற்றம் கேட்க",
     apApprovedTitle: "டிசைன் ஒப்புதல் பெற்றது",
     apDone: "நன்றி. அடுத்து உங்கள் நகையைச் செய்யத் தொடங்குவோம்.",
-    apLocal: "டெமோவுக்காக இந்த போனில் மட்டும் சேமிக்கப்பட்டது. கடையுடன் இணைக்கப்படவில்லை.",
 
     profileTitle: "கணக்கு",
     profileSignedOut: "நீங்கள் உள்நுழையவில்லை",

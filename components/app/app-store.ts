@@ -1,21 +1,19 @@
 "use client";
 /**
- * Small app-only store in localStorage "sa-app": nominee, a saved address and locally approved designs.
- * The shared demo state (lib/demo-state.ts) has no fields or actions for these, so the app keeps them itself;
- * the website does not see them. See the Task 10 report.
+ * Small app-only store in localStorage "sa-app": the saved home address from Profile. Everything the website also
+ * shows (orders, design approval, nominee) lives in the shared demo state (lib/demo-state.ts) instead.
+ * Reset demo on the website clears this store too (clearAppLocal).
  */
 import { useCallback, useSyncExternalStore } from "react";
+import type { Address } from "@/lib/demo-state";
 
 export interface AppLocal {
-  nominee?: { name: string; relation: string };
-  address?: { line: string; city: string; pin: string };
-  /** Order ids whose design the customer approved in the app. */
-  approved: string[];
+  address?: Address;
 }
 
 const KEY = "sa-app";
 const EVENT = "sa-app-change";
-const EMPTY: AppLocal = { approved: [] };
+const EMPTY: AppLocal = {};
 
 let cacheRaw: string | null = null;
 let cacheVal: AppLocal = EMPTY;
@@ -29,7 +27,9 @@ function read(): AppLocal {
   cacheRaw = raw;
   try {
     const v = raw ? JSON.parse(raw) : null;
-    cacheVal = v && typeof v === "object" && Array.isArray(v.approved) ? (v as AppLocal) : EMPTY;
+    const a = v && typeof v === "object" ? v.address : undefined;
+    const ok = a && typeof a === "object" && typeof a.line === "string" && typeof a.city === "string" && typeof a.pin === "string";
+    cacheVal = ok ? { address: { line: a.line, city: a.city, pin: a.pin } } : EMPTY;
   } catch { cacheVal = EMPTY; }
   return cacheVal;
 }
@@ -49,4 +49,11 @@ export function useAppLocal(): [AppLocal, (patch: Partial<AppLocal>) => void] {
     window.dispatchEvent(new Event(EVENT));
   }, []);
   return [value, update];
+}
+
+/** Forget everything in "sa-app" (Reset demo). */
+export function clearAppLocal(): void {
+  memory = null;
+  try { window.localStorage.removeItem(KEY); } catch { /* blocked */ }
+  window.dispatchEvent(new Event(EVENT));
 }

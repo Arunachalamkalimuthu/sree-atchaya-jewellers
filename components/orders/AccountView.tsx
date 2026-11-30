@@ -11,6 +11,7 @@ import { account } from "@/lib/i18n/dict/account";
 import { checkout } from "@/lib/i18n/dict/checkout";
 import { Button } from "@/components/ui/Button";
 import { Price } from "@/components/ui/Price";
+import { clearAppLocal } from "@/components/app/app-store";
 import { useHydrated } from "./useHydrated";
 
 const link = "text-maroon underline underline-offset-4 hover:text-maroon-deep focus-visible:outline-2 focus-visible:outline-gold";
@@ -150,7 +151,7 @@ export function AccountView() {
             <div role="alertdialog" aria-label={t("resetConfirm")} className="mt-4 max-w-xl rounded-[4px] border border-line p-4">
               <p className="text-[15px] text-ink">{t("resetConfirm")}</p>
               <div className="mt-3 flex flex-wrap gap-3">
-                <Button variant="maroon" onClick={() => { dispatch({ type: "reset" }); setConfirmReset(false); }}>{t("resetYes")}</Button>
+                <Button variant="maroon" onClick={() => { dispatch({ type: "reset" }); clearAppLocal(); setConfirmReset(false); }}>{t("resetYes")}</Button>
                 <Button variant="ghost" onClick={() => setConfirmReset(false)}>{t("resetNo")}</Button>
               </div>
             </div>

@@ -55,7 +55,8 @@ export function ProfileScreen() {
   const [sheet, setSheet] = useState<"nominee" | "address" | null>(null);
   const [contact, setContact] = useState<ContactTopic | null>(null);
 
-  const relation = local.nominee ? ts(`rel${local.nominee.relation}` as "relSpouse") : "";
+  const nominee = state.user?.nominee;
+  const relation = nominee ? ts(`rel${nominee.relation}` as "relSpouse") : "";
 
   return (
     <>
@@ -96,10 +97,10 @@ export function ProfileScreen() {
             <Group title={t("nominee")}>
               <button type="button" className={rowBtn} onClick={() => setSheet("nominee")} aria-haspopup="dialog">
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] text-ink">{local.nominee ? local.nominee.name : t("nomineeAdd")}</span>
-                  <span className="mt-0.5 block text-[13px] text-[#6B5E57]">{local.nominee ? relation : t("nomineeNone")}</span>
+                  <span className="block text-[15px] text-ink">{nominee ? nominee.name : t("nomineeAdd")}</span>
+                  <span className="mt-0.5 block text-[13px] text-[#6B5E57]">{nominee ? relation : t("nomineeNone")}</span>
                 </span>
-                <span className="text-[13px] text-maroon">{local.nominee ? t("nomineeEdit") : ""}</span>
+                <span className="text-[13px] text-maroon">{nominee ? t("nomineeEdit") : ""}</span>
                 <Icon name="chevron-right" size={18} className={chev} />
               </button>
             </Group>
@@ -151,7 +152,7 @@ export function ProfileScreen() {
         )}
       </main>
 
-      <NomineeSheet open={sheet === "nominee"} onClose={() => setSheet(null)} initial={local.nominee} onSave={(nominee) => { update({ nominee }); setSheet(null); }} />
+      <NomineeSheet open={sheet === "nominee"} onClose={() => setSheet(null)} initial={nominee} onSave={(n) => { dispatch({ type: "setNominee", nominee: n }); setSheet(null); }} />
       <AddressSheet open={sheet === "address"} onClose={() => setSheet(null)} initial={local.address} onSave={(address) => { update({ address }); setSheet(null); }} />
       <ContactSheet open={contact !== null} onClose={() => setContact(null)} topic={contact ?? "general"} />
     </>

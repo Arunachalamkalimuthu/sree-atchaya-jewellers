@@ -15,7 +15,7 @@ import { useHydrated } from "@/components/orders/useHydrated";
 import { AppHeader } from "./AppHeader";
 import { ApproveDesign } from "./ApproveDesign";
 import { AppPhoto } from "./AppPhoto";
-import { useOrderTitle, useShownStatus } from "./OrdersScreen";
+import { useOrderTitle } from "./OrdersScreen";
 
 /** `/app/orders/view/?id=`: one order with the vertical tracker, the design-approval card for custom orders, money. */
 export function OrderScreen() {
@@ -27,7 +27,6 @@ export function OrderScreen() {
   const id = useSearchParams().get("id") ?? "";
   const { state } = useDemo();
   const titleOf = useOrderTitle();
-  const statusOf = useShownStatus();
   const [contact, setContact] = useState(false);
   const order = state.orders.find((o) => o.id === id);
 
@@ -54,7 +53,7 @@ export function OrderScreen() {
   }
 
   const { title, kind, image } = titleOf(order);
-  const status = statusOf(order);
+  const status = order.status;
   const custom = order.kind === "custom" && order.custom;
   const showApprove = custom && (order.status === "booked" || order.status === "design_approved");
   const balance = order.total - order.advancePaid;
