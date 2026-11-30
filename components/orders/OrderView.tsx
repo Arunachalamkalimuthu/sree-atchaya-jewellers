@@ -97,6 +97,11 @@ export function OrderView() {
           </dl>
           <p className="mt-5 text-[14px] text-mute">{t("orderPaidBy", { method: methodLabel })}</p>
           <p className="mt-1 text-[14px] text-mute">{t("orderCollect")}: {t(order.fulfilment === "pickup" ? "orderPickup" : "orderDelivery")}</p>
+          {order.fulfilment === "delivery" && order.address && (
+            <p className="mt-1 text-[14px] text-mute" data-testid="order-address">
+              {t("orderDeliverTo", { line: order.address.line, city: order.address.city, pin: order.address.pin })}
+            </p>
+          )}
           <Button href={routes.account()} variant="ghost" className="mt-6">{t("orderBackToAccount")}</Button>
         </aside>
       </div>

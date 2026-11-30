@@ -68,7 +68,10 @@ export function CheckoutView() {
     setPayOpen(false);
     dispatch({
       type: "placeOrder",
-      order: { kind: "catalog", lines, fulfilment: fulfil, total: totals.total, advancePaid: totals.payNow, payMethod: method },
+      order: {
+        kind: "catalog", lines, fulfilment: fulfil, total: totals.total, advancePaid: totals.payNow, payMethod: method,
+        ...(fulfil === "delivery" ? { address: { line: addr.line.trim(), city: addr.city.trim(), pin: addr.pin } } : {}),
+      },
     });
     router.push(routes.order(id));
   };

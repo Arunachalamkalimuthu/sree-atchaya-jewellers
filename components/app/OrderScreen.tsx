@@ -97,9 +97,13 @@ export function OrderScreen() {
 
         <dl className="mt-7 rounded-[12px] border border-[#ECE6DF] px-4 text-[15px]">
           <Row label={t("orderTotal")} value={formatINR(order.total)} strong />
-          <Row label={t("orderAdvance")} value={formatINR(order.advancePaid)} />
+          <Row label={balance > 0 ? t("orderAdvance") : t("orderPaid")} value={formatINR(order.advancePaid)} />
           <Row label={t("orderBalance")} value={balance > 0 ? formatINR(balance) : t("orderPaidFull")} />
-          <Row label={order.fulfilment === "pickup" ? t("orderPickup") : t("orderDelivery")} value={order.fulfilment === "pickup" ? tc("footerHours") : ""} small />
+          <Row
+            label={order.fulfilment === "pickup" ? t("orderPickup") : t("orderDelivery")}
+            value={order.fulfilment === "pickup" ? tc("footerHours") : order.address ? `${order.address.line}, ${order.address.city} ${order.address.pin}` : ""}
+            small
+          />
         </dl>
 
         <Button variant="ghost" full className="mt-6" onClick={() => setContact(true)} aria-haspopup="dialog">{t("orderTalk")}</Button>
